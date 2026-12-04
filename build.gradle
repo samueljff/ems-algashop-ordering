@@ -44,11 +44,13 @@ idea {
 
 ext {
     set('springCloudVersion', "2025.1.2")
+    set('springCloudAwsVersion', "4.2.0")
 }
 
 dependencyManagement {
     imports {
         mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+        mavenBom "io.awspring.cloud:spring-cloud-aws-dependencies:${springCloudAwsVersion}"
     }
 }
 
@@ -63,6 +65,8 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
     implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-client'
     implementation 'org.springframework.boot:spring-boot-starter-flyway'
+    implementation 'io.awspring.cloud:spring-cloud-aws-starter-secrets-manager'
+    implementation 'io.awspring.cloud:spring-cloud-aws-starter-parameter-store'
 
     implementation 'org.flywaydb:flyway-database-postgresql'
     implementation 'com.fasterxml.uuid:java-uuid-generator:5.2.0'
