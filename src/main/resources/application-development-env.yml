@@ -61,5 +61,15 @@ algashop:
       url: ${ordering.params.integrations.product-catalog-url}
       oauth2-client-registration-id: algashop-ordering-service-client
 
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://service-registry:8761/eureka
+    healthcheck:
+      enabled: true
+  instance:
+    instanceId: ${random.uuid}
+    prefer-ip-address: true
+
 #logging.level:
 #  com.fonseca.algashop.ordering.infrastructure.adapters.in.web.exceptionhandler: off
