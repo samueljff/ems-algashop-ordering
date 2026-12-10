@@ -7,10 +7,10 @@ import org.springframework.web.client.RestClient;
 
 import java.net.http.HttpClient;
 
-@Configuration
+//@Configuration
 public class HttpClientConfig {
 
-    @Bean
+//    @Bean
     public RestClient.Builder restClientBuilder() {
         HttpClient httpClient = HttpClient.newBuilder()
             .version(HttpClient.Version.HTTP_1_1)

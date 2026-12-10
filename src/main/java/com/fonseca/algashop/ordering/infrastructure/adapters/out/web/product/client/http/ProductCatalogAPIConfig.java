@@ -1,9 +1,8 @@
 package com.fonseca.algashop.ordering.infrastructure.adapters.out.web.product.client.http;
 
-import jakarta.validation.constraints.NotBlank;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.ClientHttpRequestFactory;
@@ -25,7 +24,7 @@ public class ProductCatalogAPIConfig {
     private static final String REGISTRATION_ID = "algashop-ordering";
 
     @Bean
-    ProductCatalogAPIClient productCatalogAPIClient(RestClient.Builder builder,
+    ProductCatalogAPIClient productCatalogAPIClient(@LoadBalanced RestClient.Builder builder,
         ProductCatalogIntegrationProperties properties,
         @Qualifier("productCatalogAPIClientInterceptor") OAuth2ClientHttpRequestInterceptor interceptor) {
 
